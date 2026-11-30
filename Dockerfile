@@ -23,7 +23,7 @@ RUN --network=none node_modules/.bin/nuxt build \
  && if [ -n "$(find .output -name '*.node' -print -quit)" ]; then echo 'error: .output holds a native module' >&2; exit 1; fi \
  && grep -q '"preset": "node-server"' .output/nitro.json
 
-FROM cgr.dev/chainguard/node:latest@sha256:3fb5318a58807dec0f2ece547efbe8d62c67b7b2fd91a16795b98651d6385dbe
+FROM cgr.dev/chainguard/node:latest@sha256:7433beeb774f19e8b435f7028d2ceac9866b66b1b19ca90c433f39c44a7f531f
 # Ours, replacing the labels the base sets about itself.
 LABEL org.opencontainers.image.source="https://github.com/Reference-Systems-Lab/commerce-storefront" \
       org.opencontainers.image.url="https://github.com/Reference-Systems-Lab/commerce-storefront" \
