@@ -2,7 +2,7 @@
 # commerce-storefront#2 D-26). The output is the same on every architecture, so it's built once on the
 # build machine and copied onto each platform's base, with no emulation. Build and runtime run the same
 # Node. The npm token reaches only `npm ci`, as a BuildKit secret (REQ-013).
-FROM --platform=$BUILDPLATFORM node:26.13.1-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS install
+FROM --platform=$BUILDPLATFORM node:26.13.1-trixie-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5 AS install
 WORKDIR /src
 COPY package.json package-lock.json .npmrc ./
 COPY docker/npmrc-auth docker/npmrc-auth
@@ -23,7 +23,7 @@ RUN --network=none node_modules/.bin/nuxt build \
  && if [ -n "$(find .output -name '*.node' -print -quit)" ]; then echo 'error: .output holds a native module' >&2; exit 1; fi \
  && grep -q '"preset": "node-server"' .output/nitro.json
 
-FROM cgr.dev/chainguard/node:latest@sha256:3fb5318a58807dec0f2ece547efbe8d62c67b7b2fd91a16795b98651d6385dbe
+FROM cgr.dev/chainguard/node:latest@sha256:b294512285f1dac39e1d3413a223dc9e01567d6832ea8a22193a2ac3b0d1e37f
 # Ours, replacing the labels the base sets about itself.
 LABEL org.opencontainers.image.source="https://github.com/Reference-Systems-Lab/commerce-storefront" \
       org.opencontainers.image.url="https://github.com/Reference-Systems-Lab/commerce-storefront" \
