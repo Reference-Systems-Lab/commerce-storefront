@@ -18,7 +18,7 @@ x-tool: &tool
 services:
   hadolint:
     <<: *tool
-    image: hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+    image: hadolint/hadolint:v2.16.1@sha256:e34c5043282e5d76212d5aff8e0cf002fb9348d6ccf19bd487b4a4675a16ff6d
     entrypoint: ["/bin/hadolint"]
 
   actionlint:
@@ -29,7 +29,7 @@ services:
   grype:
     <<: *tool
     network_mode: bridge
-    image: anchore/grype:v0.121.3@sha256:13113eeceab017260370cf540e1d25442c59665fd07d1b09b66d63bb0c282887
+    image: anchore/grype:v0.122.1@sha256:661583704a253c0448ed63998b5ea2cd9d5a76ee71eedc4aed439b8ce3e93a1c
     tmpfs: ["/tmp:size=4g,mode=1777"] # it unpacks each image archive here
     environment:
       GRYPE_DB_CACHE_DIR: /cache
